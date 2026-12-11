@@ -206,14 +206,15 @@ body {
 
 .trailer-band {
   width: 100%;
-  padding: 3.25rem 1.5rem 0.5rem;
+  padding: 3.25rem 0 0.5rem;
   background: #07090c;
 }
 
 .trailer-inner {
   width: 100%;
-  max-width: 640px;
+  max-width: 1120px;
   margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
 .trailer-frame {
