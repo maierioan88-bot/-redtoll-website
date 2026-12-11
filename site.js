@@ -13,16 +13,13 @@ const images = [
 // Use the same files already shown on the page so the lightbox always resolves.
 const skillGalleries = {
   faith: [
-    'images/features/skill-faith.png',
-    'images/features/skill-faith-show.png'
+    'images/features/skill-faith.png'
   ],
   defence: [
-    'images/features/skill-defence.png',
-    'images/features/skill-defence-show.png'
+    'images/features/skill-defence.png'
   ],
   survival: [
-    'images/features/skill-survival.png',
-    'images/features/skill-survival-show.png'
+    'images/features/skill-survival.png'
   ]
 };
 
@@ -53,6 +50,7 @@ function openLightbox(index, list) {
 
   lightboxImage.alt = 'Screenshot';
   lightboxImage.src = activeImages[currentIndex];
+  lightbox.classList.toggle('lightbox-single', activeImages.length < 2);
   lightbox.classList.add('active');
   document.body.style.overflow = 'hidden';
 
@@ -113,6 +111,52 @@ function onPrivacyBackdropClick(e) {
   if (e.target === privacyModal) {
     closePrivacyModal();
   }
+}
+
+function settleAutoplayVideos() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video').forEach(function (video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    if (reduceMotion) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      return;
+    }
+    const playAttempt = video.play();
+    if (playAttempt && typeof playAttempt.catch === 'function') {
+      playAttempt.catch(function () {});
+    }
+  });
+}
+
+settleAutoplayVideos();
+
+const trailer = document.getElementById('trailer');
+const trailerSound = document.getElementById('trailer-sound');
+
+function syncTrailerSoundButton() {
+  if (!trailer || !trailerSound) return;
+  const soundOn = !trailer.muted && trailer.volume > 0;
+  trailerSound.textContent = soundOn ? 'Sound on' : 'Sound off';
+  trailerSound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+}
+
+if (trailer && trailerSound) {
+  trailerSound.addEventListener('click', function () {
+    if (trailer.muted || trailer.volume === 0) {
+      trailer.muted = false;
+      trailer.volume = 1;
+      const playAttempt = trailer.play();
+      if (playAttempt && typeof playAttempt.catch === 'function') {
+        playAttempt.catch(function () {});
+      }
+    } else {
+      trailer.muted = true;
+    }
+    syncTrailerSoundButton();
+  });
+  trailer.addEventListener('volumechange', syncTrailerSoundButton);
 }
 
 document.addEventListener('keydown', function (e) {

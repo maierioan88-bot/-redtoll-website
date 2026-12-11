@@ -51,7 +51,7 @@ body {
 }
 
 .nav-logo {
-  height: 36px;
+  height: 52px;
   width: auto;
   filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.8));
 }
@@ -85,11 +85,20 @@ body {
 /* —— Home hero —— */
 .hero-wrapper {
   width: 100%;
-  background: linear-gradient(rgba(9, 11, 14, 0.55), var(--bg-dark)), url('images/hero_banner.png') center/cover no-repeat;
+  min-height: 680px;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(ellipse at center, rgba(9, 11, 14, 0.5) 0%, rgba(9, 11, 14, 0.08) 52%, rgba(9, 11, 14, 0) 70%),
+    linear-gradient(180deg, rgba(9, 11, 14, 0.18) 0%, rgba(9, 11, 14, 0.08) 48%, rgba(9, 11, 14, 0.55) 82%, var(--bg-dark) 100%),
+    url('images/hero_banner.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center, center, center 62%;
   display: flex;
   justify-content: center;
+  align-items: center;
   border-bottom: 1px solid var(--border-color);
-  padding: 5rem 1.5rem 4rem;
+  padding: 4.5rem 1.5rem 5rem;
 }
 
 .hero-content {
@@ -101,11 +110,11 @@ body {
 }
 
 .game-logo {
-  max-width: 380px;
+  max-width: min(460px, 88vw);
   width: 100%;
   height: auto;
-  margin-bottom: 2rem;
-  filter: drop-shadow(0 0 35px rgba(0, 0, 0, 0.95));
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.85));
 }
 
 .hero-tagline {
@@ -180,10 +189,60 @@ body {
   color: var(--text-main);
 }
 
+.trailer-band {
+  width: 100%;
+  padding: 3.25rem 1.5rem 0.5rem;
+  background: #07090c;
+}
+
+.trailer-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.trailer-frame {
+  position: relative;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #000;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.trailer-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+  border-radius: 8px;
+}
+
+.trailer-sound {
+  display: block;
+  margin: 0.9rem auto 0;
+  border: 1px solid var(--border-color);
+  background: rgba(9, 11, 14, 0.82);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.trailer-sound:hover,
+.trailer-sound[aria-pressed="true"] {
+  background: var(--accent-red);
+  border-color: var(--accent-hover);
+}
+
 .container {
   width: 100%;
   max-width: 1120px;
-  padding: 4rem 1.5rem;
+  padding: 3.5rem 1.5rem 4rem;
 }
 
 .section-title {
@@ -293,19 +352,39 @@ body {
 
 .feature-row {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 2.5rem;
-  align-items: center;
-  padding: 3.5rem 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  padding: 3.25rem 0;
   border-bottom: 1px solid var(--border-color);
 }
 
-.feature-row-reverse .feature-media {
+.feature-copy {
+  display: contents;
+}
+
+.feature-kicker {
+  order: 1;
+}
+
+.feature-row h2 {
   order: 2;
 }
 
-.feature-row-reverse .feature-copy {
-  order: 1;
+.feature-media {
+  order: 3;
+  margin: 0.35rem 0 1.25rem;
+}
+
+.feature-lead {
+  order: 4;
+}
+
+.feature-copy > p:not(.feature-kicker):not(.feature-lead) {
+  order: 5;
+}
+
+.feature-points {
+  order: 6;
 }
 
 .feature-media {
@@ -317,11 +396,13 @@ body {
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
 
-.feature-media img {
+.feature-media img,
+.feature-media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  background: #0a0c10;
 }
 
 .feature-media-skill {
@@ -402,10 +483,11 @@ body {
   margin-bottom: 0.5rem;
 }
 
-.feature-copy h2 {
-  font-size: 1.75rem;
+.feature-copy h2,
+.feature-row h2 {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
   letter-spacing: 0.03em;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .feature-lead {
@@ -577,6 +659,11 @@ body {
   right: 30px;
 }
 
+.lightbox-modal.lightbox-single .lightbox-prev,
+.lightbox-modal.lightbox-single .lightbox-next {
+  display: none;
+}
+
 /* —— Privacy —— */
 .privacy-modal {
   display: none;
@@ -674,14 +761,7 @@ footer {
 @media (max-width: 860px) {
   .feature-row,
   .feature-row-reverse {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
     padding: 2.5rem 0;
-  }
-
-  .feature-row-reverse .feature-media,
-  .feature-row-reverse .feature-copy {
-    order: unset;
   }
 
   .skill-system-intro {
