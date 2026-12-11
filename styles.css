@@ -152,6 +152,16 @@ body {
   user-select: none;
 }
 
+a.badge {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.badge:hover {
+  color: var(--bone);
+  border-color: var(--bone-line);
+}
+
 .badge-tag {
   font-size: 0.75rem;
   text-transform: uppercase;
