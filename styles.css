@@ -197,7 +197,7 @@ body {
 
 .trailer-inner {
   width: 100%;
-  max-width: 1120px;
+  max-width: 640px;
   margin: 0 auto;
 }
 
@@ -217,9 +217,17 @@ body {
   border-radius: 8px;
 }
 
+.trailer-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
 .trailer-sound {
   display: block;
-  margin: 0.9rem auto 0;
+  margin: 0;
   border: 1px solid var(--border-color);
   background: rgba(9, 11, 14, 0.82);
   color: var(--text-main);

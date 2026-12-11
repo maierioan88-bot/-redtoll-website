@@ -159,6 +159,38 @@ if (trailer && trailerSound) {
   trailer.addEventListener('volumechange', syncTrailerSoundButton);
 }
 
+const trailerFullscreen = document.getElementById('trailer-fullscreen');
+
+function trailerIsFullscreen() {
+  return document.fullscreenElement === trailer || document.webkitFullscreenElement === trailer;
+}
+
+function syncTrailerFullscreenButton() {
+  if (!trailerFullscreen) return;
+  const on = trailerIsFullscreen();
+  trailerFullscreen.textContent = on ? 'Exit full screen' : 'Full screen';
+  trailerFullscreen.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+
+if (trailer && trailerFullscreen) {
+  trailerFullscreen.addEventListener('click', function () {
+    if (trailerIsFullscreen()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) exit.call(document);
+      return;
+    }
+    const request = trailer.requestFullscreen || trailer.webkitRequestFullscreen;
+    if (request) {
+      const attempt = request.call(trailer);
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+      return;
+    }
+    if (trailer.webkitEnterFullscreen) trailer.webkitEnterFullscreen();
+  });
+  document.addEventListener('fullscreenchange', syncTrailerFullscreenButton);
+  document.addEventListener('webkitfullscreenchange', syncTrailerFullscreenButton);
+}
+
 document.addEventListener('keydown', function (e) {
   const lightbox = getLightbox();
   if (e.key === 'Escape') {
