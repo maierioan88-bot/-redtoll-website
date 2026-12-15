@@ -134,6 +134,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 0.85rem;
 }
 
@@ -153,6 +154,8 @@ body {
 }
 
 a.badge {
+  justify-content: center;
+  min-width: 8.75rem;
   text-decoration: none;
   cursor: pointer;
 }
